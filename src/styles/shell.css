@@ -1,0 +1,254 @@
+/* ---------- Cortina ---------- */
+
+.curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  grid-template-rows: repeat(9, 1fr);
+}
+
+.app > .curtain {
+  pointer-events: none;
+}
+
+.curtain i {
+  background: var(--ink);
+}
+
+.curtain i:nth-child(even) {
+  background: var(--ink-2);
+}
+
+.curtain p {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--canario);
+  font: 700 1.6rem/1 var(--display);
+}
+
+.curtain--open {
+  visibility: hidden;
+  transition: visibility 0s 560ms;
+}
+
+.curtain--open i {
+  transform: translateX(101%);
+  transition: transform 380ms steps(9) calc(var(--i) * 20ms);
+}
+
+.curtain--open i:nth-child(even) {
+  transform: translateX(-101%);
+}
+
+.curtain--open p {
+  opacity: 0;
+}
+
+/* ---------- Janela do personagem ---------- */
+
+.hero-window {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.hero-window:active {
+  cursor: grabbing;
+}
+
+.hero-window:focus-visible {
+  outline-color: var(--canario);
+  outline-offset: -4px;
+}
+
+.zoom-bar {
+  position: absolute;
+  bottom: var(--s3);
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  pointer-events: none;
+}
+
+.zoom-bar .chip {
+  pointer-events: auto;
+}
+
+/* ---------- Abas ---------- */
+
+.tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.tab {
+  --face: var(--giz-2);
+  --side: var(--giz-3);
+  flex: 1;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.3rem;
+  min-height: 3.7rem;
+  padding: 0.4rem 0.3rem calc(0.4rem + 5px);
+  background: linear-gradient(to top, var(--side) 0 5px, var(--face) 5px);
+  font: 600 0.92rem/1 var(--label);
+}
+
+.tab:hover {
+  filter: brightness(1.04);
+}
+
+.tab[aria-selected='true'] {
+  --face: var(--ink);
+  --side: #050d09;
+  color: var(--canario);
+}
+
+.tab:focus-visible {
+  outline-offset: -5px;
+}
+
+/* ---------- Formulários ---------- */
+
+.form-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s3);
+}
+
+.form-hint {
+  font-size: 0.94rem;
+  line-height: 1.35;
+}
+
+.stepper {
+  display: flex;
+  gap: 4px;
+  align-items: stretch;
+}
+
+.stepper__value {
+  width: 4.4rem;
+  text-align: center;
+  font: 700 1.4rem/1 var(--display);
+}
+
+select.field {
+  cursor: pointer;
+}
+
+.ovr {
+  display: grid;
+  place-items: center;
+  min-width: 3.4rem;
+  padding: 0.4rem 0.5rem;
+  background: var(--canario);
+  color: var(--ink);
+  font: 700 1.9rem/1 var(--display);
+}
+
+.mini-attrs {
+  display: grid;
+  gap: 2px;
+}
+
+.mini-attrs li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s2);
+  padding: 0.28rem 0.55rem;
+  background: rgb(244 241 228 / 0.1);
+  font: 500 1.02rem/1.2 var(--label);
+}
+
+.mini-attrs b {
+  font-variant-numeric: tabular-nums;
+}
+
+.modal__actions {
+  margin-top: var(--s4);
+}
+
+/* ---------- Como jogar ---------- */
+
+.howto {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--s4);
+}
+
+@media (max-width: 900px) {
+  .howto {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 460px) {
+  .howto {
+    grid-template-columns: 1fr;
+  }
+}
+
+.howto li {
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+}
+
+.howto__art {
+  width: 100%;
+  height: auto;
+}
+
+.howto h3 {
+  font: 700 1.25rem/1 var(--display);
+}
+
+.howto p {
+  font-size: 0.98rem;
+  line-height: 1.4;
+}
+
+.howto__keys {
+  margin: var(--s4) 0;
+  font-size: 0.98rem;
+}
+
+kbd {
+  display: inline-block;
+  padding: 0.05rem 0.4rem;
+  background: var(--ink);
+  color: var(--giz);
+  font: 600 0.9rem/1.4 var(--label);
+}
+
+/* ---------- Erro ---------- */
+
+.crash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: var(--s4);
+  background: var(--ink);
+}
+
+.crash .placa {
+  display: grid;
+  gap: var(--s3);
+  max-width: 30rem;
+}
+
+.crash h1 {
+  font-size: 2.2rem;
+}

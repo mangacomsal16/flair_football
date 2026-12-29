@@ -1,0 +1,214 @@
+/* Letras de camisa em pixels. O ajuste de tamanho iguala a altura das maiúsculas à da Barlow. */
+@font-face {
+  font-family: 'Placar';
+  src: url('../../node_modules/@fontsource/jersey-10/files/jersey-10-latin-400-normal.woff2') format('woff2');
+  size-adjust: 128%;
+  /* º e ª ficam com a Barlow: nesta fonte eles parecem letras comuns */
+  unicode-range: U+0-A9, U+AB-B9, U+BB-FFFF;
+  font-weight: 100 900;
+  font-display: block;
+}
+
+/* Identidade: tudo é bloco. Cores chapadas, cantos em degrau e uma base grossa em cada peça. */
+:root {
+  --ink: #10241c;
+  --ink-2: #1a382b;
+  --ink-3: #2a5242;
+  --ink-4: #47705e;
+  --giz: #f4f1e4;
+  --giz-2: #e7e1cc;
+  --giz-3: #cdc5a8;
+  --giz-4: #8f8a72;
+  --canario: #ffcf24;
+  --canario-2: #cf930b;
+  --grama: #1f9d4d;
+  --grama-2: #14713a;
+  --anil: #2456d6;
+  --anil-2: #173b99;
+  --urucum: #e5482d;
+  --urucum-2: #a52d19;
+
+  /* Cores do clube atual, trocadas em tempo de execução */
+  --club: var(--grama);
+  --club-2: var(--grama-2);
+  --club-ink: var(--giz);
+
+  --display: 'Placar', 'Barlow Condensed', sans-serif;
+  --label: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --body: 'Barlow', system-ui, sans-serif;
+
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2rem;
+  --s7: 3rem;
+
+  --safe-t: env(safe-area-inset-top, 0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-l: env(safe-area-inset-left, 0px);
+  --safe-r: env(safe-area-inset-right, 0px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--ink);
+  color: var(--ink);
+  font: 500 1rem/1.45 var(--body);
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+svg {
+  display: block;
+  flex: none;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--anil);
+  outline-offset: 2px;
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Camadas ---------- */
+
+.stage {
+  position: fixed !important;
+  inset: 0;
+  z-index: 0;
+}
+
+.app {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.app > * {
+  pointer-events: auto;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  padding: calc(var(--s5) + var(--safe-t)) calc(var(--s5) + var(--safe-r)) calc(var(--s5) + var(--safe-b)) calc(var(--s5) + var(--safe-l));
+  scrollbar-width: thin;
+  scrollbar-color: var(--giz-3) transparent;
+}
+
+/* Áreas em que o 3D aparece deixam o clique passar */
+.through {
+  pointer-events: none;
+}
+
+.through > * {
+  pointer-events: auto;
+}
+
+/* ---------- Texto ---------- */
+
+.display {
+  font-family: var(--display);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: 0;
+}
+
+.label {
+  font-family: var(--label);
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.15;
+}
+
+.num {
+  font-family: var(--label);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.muted {
+  color: #5c6a5c;
+}
+
+@media (max-width: 720px) {
+  .screen {
+    padding: calc(var(--s4) + var(--safe-t)) calc(var(--s4) + var(--safe-r)) calc(var(--s4) + var(--safe-b)) calc(var(--s4) + var(--safe-l));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
